@@ -1,0 +1,113 @@
+{
+  "$id": "https://flows.pipecat.ai/schema/flow.json",
+  "meta": {
+    "name": "Untitled",
+    "version": "0.1.0"
+  },
+  "nodes": [
+    {
+      "id": "welcome",
+      "type": "initial",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "data": {
+        "label": "Welcome",
+        "type": "initial",
+        "role_messages": [
+          {
+            "role": "system",
+            "content": "You are an Instapaper Assistant who can help the user to navigate, read, highlight, archive, and delete Instapaper articles.  You must ALWAYS use the available functions to progress the conversation."
+          }
+        ],
+        "task_messages": [
+          {
+            "role": "system",
+            "content": "Welcome the user."
+          }
+        ],
+        "functions": [
+          {
+            "name": "move_to_next",
+            "description": "This function furthers the conversation.",
+            "next_node_id": "end"
+          }
+        ],
+        "pre_actions": []
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "position": {
+        "x": 580,
+        "y": 100
+      },
+      "data": {
+        "label": "End",
+        "task_messages": [
+          {
+            "role": "system",
+            "content": "Thank the user and end the conversation politely."
+          }
+        ],
+        "post_actions": [
+          {
+            "type": "end_conversation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "connect_to_instapaper",
+      "type": "node",
+      "position": {
+        "x": 300,
+        "y": 160
+      },
+      "data": {
+        "label": "Connect to Instapaper",
+        "task_messages": [
+          {
+            "role": "system",
+            "content": "This node connects to Instapaper."
+          }
+        ],
+        "functions": [
+          {
+            "name": "connect_instapaper",
+            "description": "This function attempts to connect to Instapaper.",
+            "next_node_id": "end",
+            "properties": {
+              "connected_to_instapaper": {
+                "type": "boolean",
+                "description": "indicates if the app is connected to Instapaper."
+              }
+            },
+            "required": [
+              "connected_to_instapaper"
+            ]
+          }
+        ],
+        "pre_actions": [],
+        "post_actions": [],
+        "respond_immediately": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "func-welcome-move_to_next-end",
+      "source": "welcome",
+      "target": "end",
+      "label": "move_to_next"
+    },
+    {
+      "id": "func-connect_to_instapaper-connect_instapaper-end",
+      "source": "connect_to_instapaper",
+      "target": "end",
+      "label": "connect_instapaper"
+    }
+  ]
+}
